@@ -5,6 +5,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pg=p=>`page.html?d=${D}&p=${p}`,home=`d${D}.html`,tel=n=>'tel:+27'+n.replace(/\s/g,'').slice(1);
 const album=t=>ALBUMS.find(a=>a.t==t),cover=a=>`img/covers/${a.c}.jpg`,pic=n=>`img/p/${n}.jpg`;
+const goods=x=>`<img src="img/store/${x[0]}.jpg" alt="${x[1]}" width="800" height="800" loading="lazy"><h3>${x[1]}</h3><p>R${x[2]}</p>`;
 const ext='target="_blank" rel="noopener"';
 {const here=new URLSearchParams(location.search).get('p')||'';
  const li=([p,n])=>`<a href="${pg(p)}"${p==here?' aria-current="page"':''}>${n}</a>`;
@@ -12,6 +13,7 @@ const ext='target="_blank" rel="noopener"';
  const b=$('.burger');b.onclick=()=>{const o=document.body.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'};
  addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('open')){b.click();b.focus()}});
  $('footer').innerHTML=`<div class="foot"><div><img src="img/logo${D}.webp" alt="${C.name} logo" width="220" loading="lazy"></div><div><h2>Visit</h2>${[...C.menu,...C.more].map(li).join('')}</div><div><h2>The church office</h2><p>${C.church}<br>${C.address}</p><a href="${tel(C.phone)}">${C.phone}</a><a href="mailto:${C.mail}">${C.mail}</a><a href="connect/crm.html">Member sign in, Church Connect</a></div><div><h2>Follow</h2>${C.social.map(s=>`<a href="${s[1]}" ${ext}>${s[0]}</a>`).join('')}</div></div><p class="fine">© 2027 ${C.name}</p><div class="by"><span>Website by</span><img src="img/stoneface.png" alt="Stoneface Communications" width="614" height="116"><img src="img/techmanic.png" alt="Techmanic" width="900" height="154"></div>`}
+if($('.shelf'))$('.shelf').innerHTML=C.store.slice(0,4).map(x=>`<a class="item" href="${pg('store')}">${goods(x)}</a>`).join('');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(0)} // keep the intro on real time on slow computers
 addEventListener('load',()=>window.ScrollTrigger&&ScrollTrigger.refresh());
