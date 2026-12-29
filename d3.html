@@ -18,7 +18,7 @@ load(v=>{const y=[...String(Math.round(1994+v*(now-1994)))].map(n=>`<span>${n}</
  ()=>{gsap.set('.load',{background:'none'});$('.l3 div').remove();return gsap.timeline().to('.l3 .up',{yPercent:-101,duration:1.1,ease:'power4.inOut'},.35)},
  ()=>{enter();gsap.from('.say h1',{autoAlpha:0,scale:1.12,duration:1.8,delay:1,ease:'power2.out'});gsap.from('.say p,.say .acts',{autoAlpha:0,duration:1.2,delay:1.9})})}
 
-$('.sq').innerHTML=`<img src="${pic('him-profile')}" alt="Archbishop Gama in a dark suit and clerical collar">`;
+{const N=album('Uthulisa Imisindo');$('.sq').innerHTML=`<img src="${cover(N)}" alt="Uthulisa Imisindo, the newest Trust in Christ album">`}
 if(!calm){
  gsap.fromTo('.yr',{scale:1.9,transformOrigin:'0% 50%'},{scale:1,ease:'none',scrollTrigger:{trigger:'.yr',start:'top bottom',end:'top 25%',scrub:.6}});
  $$('.duo img').forEach((i,k)=>gsap.fromTo(i,{rotation:k%2?-9:7,scale:.82},{rotation:0,scale:1,ease:'none',scrollTrigger:{trigger:i,start:'top bottom',end:'top 22%',scrub:.6}}));
