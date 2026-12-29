@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archbishop Vusi Gama</title><meta name="description" content="Archbishop Vusi Gama, founder of Trust in Christ Ministries: music, sermons, branches and bookings."><link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&display=swap"><link rel="stylesheet" href="site.css"><style>
+.pan{min-height:100svh;position:sticky;top:0;display:grid;align-items:center;overflow:hidden;padding:110px 0 60px;background:#000}.hero.pan{padding:0;position:sticky}.au{background:var(--g);color:#000}.au h2,.au p{color:#000}.au .btn{background:#000;color:#fff}.au .btn:hover{background:#fff;color:#000}
+.yr{font:600 min(37vw,64svh)/.8 var(--dis);letter-spacing:-.05em;margin-left:-.04em;color:#000}.pan .ln{font-size:clamp(23px,2.7vw,40px);line-height:1.3;max-width:23em;margin-top:clamp(28px,5vh,60px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}.duo h2{font-size:clamp(52px,8.6vw,140px);line-height:.95}.duo img{max-height:72svh;width:100%;object-fit:cover}.duo .sq img{width:min(100%,560px);aspect-ratio:1}
+.t3 footer{position:relative}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.duo img{max-height:44svh}.duo .sq img{max-width:300px}.pan,.hero.pan{position:relative}.pan{padding:90px 0 50px}}</style></head>
+<body data-d="3"><div class="load l3" aria-hidden="true"><div></div><div class="up"></div></div><header></header><main id="main"><section class="hero pan"><figure class="him"><img src="img/hero.jpg" width="1080" height="1088" alt="Archbishop Vusi Gama in a suit and clerical collar, looking ahead"></figure><div class="say"><h1><img src="img/logo3.webp" width="998" height="1000" alt="Archbishop Vusi Gama Legacy"></h1><p>He preaches. He sings. He leads Trust in Christ Ministries.</p><div class="acts"><a class="btn" data-go="book">Book Archbishop</a><a class="btn line" data-go="music">Hear the music</a></div></div></section><section class="pan au"><div class="wrap"><div class="yr">1994</div><p class="ln">The year he founded Trust in Christ Ministries in KwaMashu, Durban.</p></div></section>
+<section class="pan"><div class="wrap duo"><div><h2>He preaches</h2><p class="ln">In church halls, at conventions and on big stages.</p><div class="acts"><a class="btn" data-go="sermons">Watch the sermons</a></div></div><img class="bw" src="img/p/standing.jpg" alt="Archbishop Gama on stage in a long checked coat, holding his notes"></div></section>
+<section class="pan au"><div class="wrap duo"><div class="sq"></div><div><h2>He sings</h2><p class="ln">Fifty-one releases, and a songbook that Zion churches know by heart.</p><div class="acts"><a class="btn" data-go="music">Hear the music</a></div></div></div></section>
+<section class="pan"><div class="wrap duo"><div><h2>He leads</h2><p class="ln">Branches in KwaZulu-Natal, Gauteng, Mpumalanga and Eswatini.</p><div class="acts"><a class="btn" data-go="branches">Find a branch</a><a class="btn line" href="connect/crm.html">Church Connect</a></div></div><img class="bw" src="img/p/preaching-kriel-congregation.jpg" alt="Archbishop Gama speaking to the congregation in Kriel"></div></section>
+<section class="pan au"><div class="wrap"><h2 style="font-size:clamp(60px,12.5vw,210px);line-height:.9">Invite him</h2><p class="ln">To preach, to sing or to speak. Tell the office where and when.</p><div class="acts"><a class="btn" data-go="book">Book Archbishop</a></div></div></section></main><footer></footer>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/albums.js"></script><script src="js/content.js"></script><script src="js/site.js"></script><script>
+$$('[data-go]').forEach(a=>a.href=pg(a.dataset.go));hero();
+{const now=new Date().getFullYear();
+load(v=>{const y=[...String(Math.round(1994+v*(now-1994)))].map(n=>`<span>${n}</span>`).join('');$$('.l3 div').forEach(d=>d.innerHTML=y);gsap.set('.l3 .up',{clipPath:`inset(${100-v*100}% 0 0 0)`})},
+ ()=>{gsap.set('.load',{background:'none'});$('.l3 div').remove();return gsap.timeline().to('.l3 .up',{yPercent:-101,duration:1.1,ease:'power4.inOut'},.35)},
+ ()=>{enter();gsap.from('.say h1',{autoAlpha:0,scale:1.12,duration:1.8,delay:1,ease:'power2.out'});gsap.from('.say p,.say .acts',{autoAlpha:0,duration:1.2,delay:1.9})})}
+
+{const N=album('Uthulisa Imisindo');$('.sq').innerHTML=`<img src="${cover(N)}" alt="Uthulisa Imisindo, the newest Trust in Christ album">`}
+if(!calm){
+ gsap.fromTo('.yr',{scale:1.9,transformOrigin:'0% 50%'},{scale:1,ease:'none',scrollTrigger:{trigger:'.yr',start:'top bottom',end:'top 25%',scrub:.6}});
+ $$('.duo img').forEach((i,k)=>gsap.fromTo(i,{rotation:k%2?-9:7,scale:.82},{rotation:0,scale:1,ease:'none',scrollTrigger:{trigger:i,start:'top bottom',end:'top 22%',scrub:.6}}));
+}
+</script></body></html>

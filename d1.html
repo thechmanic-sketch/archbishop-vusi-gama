@@ -1,0 +1,33 @@
+<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archbishop Vusi Gama</title><meta name="description" content="Archbishop Vusi Gama, founder of Trust in Christ Ministries: music, sermons, branches and bookings."><link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400..800&display=swap"><link rel="stylesheet" href="site.css"><style>
+.film{height:100svh;position:relative;overflow:hidden;background:#000}.fr{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;padding-top:73px}.fr div{overflow:hidden}.fr img{width:100%;height:100%;object-fit:cover}.fr p{padding:22px clamp(20px,5vw,72px) 30px;font:400 clamp(21px,2.3vw,34px)/1.2 var(--dis);color:var(--w);background:#000;min-height:104px}
+.latest{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,96px);align-items:center;padding:clamp(80px,11vw,170px) 0}.latest .cov{overflow:hidden}.latest img{width:100%}
+.reel{overflow:hidden;padding-bottom:clamp(80px,10vw,150px)}.reel div{display:flex;gap:18px;width:max-content}.reel a{width:clamp(170px,19vw,290px)}.reel img{width:100%;aspect-ratio:1;object-fit:cover}
+.chapel{display:grid;grid-template-columns:1fr 1fr;min-height:92svh;background:var(--p)}.chapel .ph{overflow:hidden;position:relative;min-height:50svh}.chapel .ph img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}.chapel .tx{padding:clamp(50px,7vw,110px) clamp(20px,6vw,96px);align-self:center}.chapel p{margin-top:22px}
+.call{padding:clamp(90px,13vw,200px) 0;text-align:left}.call h2{font-size:clamp(44px,8vw,124px);max-width:10em}
+@media(max-width:860px){.latest,.chapel{grid-template-columns:1fr}}</style></head>
+<body data-d="1"><div class="load l1" aria-hidden="true"><span class="a"><b>Vusi Gama</b></span><i><u></u></i><span class="b"><b>Siyethemba Kuye</b></span></div><header></header><main id="main"><section class="hero"><figure class="him"><img src="img/hero.jpg" width="1080" height="1088" alt="Archbishop Vusi Gama in a suit and clerical collar, looking ahead"></figure><div class="say"><h1><img src="img/logo1.webp" width="1000" height="882" alt="Archbishop Vusi Gama Legacy"></h1><p>Founder of Trust in Christ Ministries. Preacher, songwriter and one of the best-known voices in Zion gospel music.</p><div class="acts"><a class="btn" data-go="book">Book Archbishop</a><a class="btn line" data-go="music">Hear the music</a></div></div></section><section class="film" aria-label="Scenes from the ministry"></section>
+<section class="wrap latest"><div class="cov"></div><div><h2>Uthulisa Imisindo</h2><p class="big" style="margin-top:22px">The newest album from the church’s choir, Trust in Christ. Thirty songs, released in May 2026.</p><div class="acts" id="listen"></div></div></section>
+<section class="reel" aria-label="Albums"><div></div></section>
+<section class="chapel"><div class="ph"><img class="bw" src="img/p/passover-2025-choir.jpg" alt="Members of Trust in Christ singing at the Passover Convention"></div><div class="tx"><h2>The church he built</h2><p class="big">Trust in Christ Ministries began in KwaMashu in 1994. Today it has branches across South Africa and in Eswatini.</p><div class="acts"><a class="btn" data-go="church">Visit the church</a><a class="btn line" href="connect/crm.html">Open Church Connect</a></div></div></section>
+<section class="wrap call"><h2>Invite him to your service</h2><p class="big" style="margin-top:24px;max-width:36em">Preaching, music, conferences, weddings and interviews. Tell the office where and when.</p><div class="acts"><a class="btn" data-go="book">Book Archbishop</a><a class="btn line" data-go="events">See the events</a></div></section></main><footer></footer>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/albums.js"></script><script src="js/content.js"></script><script src="js/site.js"></script><script>
+$$('[data-go]').forEach(a=>a.href=pg(a.dataset.go));hero();
+load(v=>gsap.set('.l1 u',{scaleX:v}),
+ ()=>{gsap.set('.l1 b',{transition:'none'});return gsap.timeline({defaults:{ease:'power3.in'}}).to('.l1 .a b',{yPercent:150,duration:.6}).to('.l1 .b b',{yPercent:-200,duration:.6},0).to('.l1 u',{scaleX:0,transformOrigin:'100% 0',duration:.8,ease:'power3.inOut'},.45).to('.load',{autoAlpha:0,duration:.6,ease:'none'},.95)},
+ ()=>{gsap.set('.him img',{autoAlpha:0});gsap.delayedCall(1,enter);gsap.from('.say h1',{clipPath:'inset(0 100% 0 0)',duration:1.7,delay:1.5,ease:'power3.inOut'});gsap.from('.say p,.say .acts',{autoAlpha:0,duration:1.1,delay:2.6,stagger:.25})});
+
+const SC=[['preaching-kriel-congregation','He preaches wherever the branches gather.'],['stage-crowd-arms-wide','He has stood before great crowds with the same message.'],['radio-studio-1','He carries it to radio, to people listening at home.'],['eswatini-piggs-peak','He opens new branches. Piggs Peak, Eswatini, 2024.'],['passover-2025-choir','And the church sings.']];
+$('.film').innerHTML=SC.map(s=>`<div class="fr"><div><img src="${pic(s[0])}" alt=""></div><p>${s[1]}</p></div>`).join('');
+const N=album('Uthulisa Imisindo');$('.cov').innerHTML=`<img src="${cover(N)}" alt="Uthulisa Imisindo album cover">`;$('#listen').innerHTML=C.listen.slice(0,3).map((l,i)=>`<a class="btn${i?' line':''}" href="${l[1]}" ${ext}>${l[0]}</a>`).join('');
+$('.reel div').innerHTML=ALBUMS.slice(1,19).map(a=>`<a href="${pg('music')}"><img src="${cover(a)}" alt="${esc(a.t)}" loading="lazy"></a>`).join('');
+if(calm){$('.film').style.cssText='height:auto';$$('.fr').forEach(f=>f.style.position='static')}
+else{
+ const f=$$('.fr');gsap.set(f.slice(1),{autoAlpha:0});
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.film',start:'top top',end:'+='+f.length*85+'%',pin:true,scrub:.8}});
+ f.forEach((x,i)=>{tl.fromTo(x.querySelector('img'),{scale:1.28,rotation:i%2?1.6:-1.6},{scale:1.04,rotation:0,duration:1.3},i);if(i)tl.to(f[i-1].querySelector('p'),{color:'#000',duration:.15},i-.15).to(x,{autoAlpha:1,duration:.3},i)});
+ gsap.fromTo('.cov',{clipPath:'inset(50% 50% 50% 50%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.latest',start:'top 80%',end:'top 15%',scrub:.6}});
+ gsap.to('.reel div',{x:()=>innerWidth-$('.reel div').scrollWidth,ease:'none',scrollTrigger:{trigger:'.reel',start:'top bottom',end:'bottom top',scrub:.8,invalidateOnRefresh:true}});
+ gsap.fromTo('.chapel .ph img',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.chapel',scrub:true}});
+}
+</script></body></html>

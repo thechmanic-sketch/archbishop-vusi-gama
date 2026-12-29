@@ -1,0 +1,12 @@
+// Trust in Christ facts laid over the ChurchConnect sample church. Members, giving and orders stay invented samples.
+Object.assign(CHURCH,{name:'Trust in Christ Ministries',motto:'Siyethemba Kuye',phone:'071 543 1178',prayer:'071 543 1178',mail:'trustinchrist.official@gmail.com',address:'D626 Nhlangakazi Road, KwaMashu, Durban, 4360',logo:'../img/badge.jpg',times:'To be confirmed by the church office',hours:'To be confirmed',pastor:'Archbishop Vusi Gama',
+ sunday:'Service times will be added once the church office confirms them.',wear:'Members wear the green and white church uniform. Visitors are welcome as they are.',parking:'To be confirmed.',directions:'Please call the church office for directions.',children:'To be confirmed.',baptism:'Dates to be confirmed.',food:'To be confirmed.',
+ story:['Trust in Christ Ministries was founded in KwaMashu, Durban, in 1994 by Archbishop Vusi Gama.','It has branches across South Africa and in Eswatini.'],welcome:['Welcome to Trust in Christ Ministries.'],
+ lead:{t:'Sample message',by:'Trust in Christ Ministries',d:'Sample',ref:'John 13:14 to 15',b:'This space shows the weekly message to members. The church office writes it here.'},
+ leaders:[{n:'Archbishop Vusi Gama',r:'Founder and leader',b:'Founded the church in 1994.',img:'../img/p/portrait.jpg'}],structure:[],news:[],faq:[],
+ messages:[{d:'Sample',t:'Umholi',ref:'',by:'Archbishop Vusi Gama',b:'Watch this sermon on the Trust in Christ YouTube channel.',q:''}],
+ events:[['2027-03-26','Passover Convention'],['2027-06-16','Youth Conference'],['2027-08-09','Women’s Conference'],['2027-11-30','Thanksgiving Service']].map(e=>({d:e[0],t:'09:00',n:e[1]+' (sample date)',w:'To be confirmed',b:'The church office will confirm the date and place.',buy:'',img:'worship'})),
+ photos:[['Passover Convention, 2025','passover-2025-choir'],['Elders Appreciation Service, 2025','members-singing-1'],['Thanksgiving Service, 2026','thanksgiving-2026'],['On stage before the crowd','stage-crowd-1']].map(p=>({t:p[0],img:'../img/p/'+p[1]+'.jpg'}))});
+CHURCH.store=CHURCH.store.filter(i=>['bible','hymnbook','journal','communion','oil','candles','envelopes','kidsbible'].includes(i.id));CHURCH.shelves=['Bibles and books','For worship','Church uniforms','Gifts','Sunday school','Tickets and trips'];
+{const p=SITE.pic;SITE.pic=n=>/^\.\.\//.test(n)?n:p(n)}
+for(const k in SITE.edits)if(k in CHURCH)CHURCH[k]=SITE.edits[k];
